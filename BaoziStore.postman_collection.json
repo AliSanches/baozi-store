@@ -1,0 +1,50 @@
+{
+  "info": {
+    "name": "Baozi Store API",
+    "description": "Testes da API REST da Baozi Store. Antes de começar, edite as variáveis da coleção (aba Variables): clienteNome, produtoNome, produtoPreco, quantidade.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "clienteNome", "value": "Alison Fernand5151480" },
+    { "key": "clienteDesde", "value": "2026-12-13" },
+    { "key": "produtoNome", "value": "Baozi de Porco" },
+    { "key": "produtoPreco", "value": "8.50" },
+    { "key": "quantidade", "value": "6" },
+    { "key": "clienteId", "value": "1" },
+    { "key": "produtoId", "value": "1" },
+    { "key": "pedidoId", "value": "1" }
+  ],
+  "item": [
+    { "name": "1. Cliente", "item": [
+      { "name": "POST Criar Cliente",
+        "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 201) { pm.collectionVariables.set('clienteId', pm.response.json().id); }"] } }],
+        "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": { "mode": "raw", "raw": "{\n  \"nome\": \"{{clienteNome}}\",\n  \"clienteDesde\": \"{{clienteDesde}}\"\n}" },
+          "url": "{{baseUrl}}/clientes" } },
+      { "name": "GET Listar Clientes", "request": { "method": "GET", "url": "{{baseUrl}}/clientes" } },
+      { "name": "GET Cliente por ID", "request": { "method": "GET", "url": "{{baseUrl}}/clientes/{{clienteId}}" } },
+      { "name": "DELETE Cliente", "request": { "method": "DELETE", "url": "{{baseUrl}}/clientes/{{clienteId}}" } }
+    ]},
+    { "name": "2. Produto", "item": [
+      { "name": "POST Criar Produto",
+        "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 201) { pm.collectionVariables.set('produtoId', pm.response.json().id); }"] } }],
+        "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": { "mode": "raw", "raw": "{\n  \"nome\": \"{{produtoNome}}\",\n  \"preco\": {{produtoPreco}},\n  \"estoque\": true\n}" },
+          "url": "{{baseUrl}}/produtos" } },
+      { "name": "GET Listar Produtos", "request": { "method": "GET", "url": "{{baseUrl}}/produtos" } },
+      { "name": "GET Produto por ID", "request": { "method": "GET", "url": "{{baseUrl}}/produtos/{{produtoId}}" } },
+      { "name": "DELETE Produto", "request": { "method": "DELETE", "url": "{{baseUrl}}/produtos/{{produtoId}}" } }
+    ]},
+    { "name": "3. Pedido", "item": [
+      { "name": "POST Criar Pedido",
+        "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 201) { pm.collectionVariables.set('pedidoId', pm.response.json().id); }"] } }],
+        "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": { "mode": "raw", "raw": "{\n  \"clienteId\": {{clienteId}},\n  \"produtoId\": {{produtoId}},\n  \"quantidade\": {{quantidade}}\n}" },
+          "url": "{{baseUrl}}/pedidos" } },
+      { "name": "GET Listar Pedidos", "request": { "method": "GET", "url": "{{baseUrl}}/pedidos" } },
+      { "name": "GET Pedido por ID", "request": { "method": "GET", "url": "{{baseUrl}}/pedidos/{{pedidoId}}" } },
+      { "name": "DELETE Pedido", "request": { "method": "DELETE", "url": "{{baseUrl}}/pedidos/{{pedidoId}}" } }
+    ]}
+  ]
+}
